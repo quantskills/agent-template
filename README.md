@@ -26,7 +26,7 @@ cp -r agent-my-agent-name ~/.claude/agents/my-agent-name
 
 ```text
 agent-my-agent-name/
-├── AGENT.md
+├── AGENTS.md
 ├── references/
 │   └── source_boundary.md
 └── agents/

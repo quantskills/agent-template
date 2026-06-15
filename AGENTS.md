@@ -8,11 +8,11 @@ quantSkills:
   project_type: agent
   collection: <collection-name>
   license: GPL-3.0
-  category: workflow-agent     # research-agent / workflow-agent / review-agent / data-agent / automation-agent
+  category: workflow-agent     # research-agent / monitor-agent / risk-agent / workflow-agent / review-agent / data-agent / automation-agent
   tags: [tag-one, tag-two]     # lowercase hyphenated tags, 1-10 items
   platforms: [claude-code, codex, openclaw]
   language: zh-en
-  status: draft                # draft / stable / deprecated
+  status: draft                # draft / active / stable / deprecated
   validation_level: listed     # listed / runnable / verified
   maintainer_type: community   # official / community
   requires: []                 # dependent sibling skill-* or agent-* repository names
