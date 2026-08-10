@@ -1,0 +1,33 @@
+name: Validate template contract
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: agent-template
+      - uses: actions/checkout@v4
+        with:
+          repository: quantskills/registry
+          path: contract-registry
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Registry validation dependencies
+        run: |
+          if [ -f contract-registry/requirements-dev.txt ]; then
+            python -m pip install -r contract-registry/requirements-dev.txt
+          else
+            python -m pip install PyYAML
+          fi
+      - name: Validate catalog contract
+        run: |
+          validator=contract-registry/scripts/validate_skill.py
+          if python "$validator" --help | grep -q -- "--contract-mode"; then
+            python "$validator" agent-template --contract-mode enforce
+          else
+            python agent-template/scripts/validate-registry-compat.py "$validator" agent-template
+          fi

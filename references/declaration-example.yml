@@ -1,0 +1,23 @@
+name: agent-example-research-orchestrator
+description: A portable QuantSkills example agent that coordinates research tasks and produces reviewable handoffs across supported runtimes. Use when validating an orchestration-agent declaration.
+quantSkills:
+  schema_version: 2.0.0
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: agent-example-research-orchestrator
+  repository_url: https://github.com/quantskills/agent-example-research-orchestrator
+  project_type: agent
+  license: GPL-3.0-only
+  maintainer: abgyjaguo
+  collection: research-operations
+  catalog: {category: "09", subcategory: 09.workflow-orchestration-agent}
+  workflow: {primary_stage: orchestration, workflow_stages: [orchestration]}
+  tags: [research-orchestration]
+  requires: []
+  summary_zh: 用于协调研究任务并输出可复核交接材料的智能体示例。
+  summary_en: Example agent for reviewable research-task orchestration.
+  status: draft
+  validation_level: listed
+  maintainer_type: community
+  platforms: [cursor, claude-code, codex, hermes, openclaw]
+  interface: {mode: not-applicable, reason: orchestration-only}
