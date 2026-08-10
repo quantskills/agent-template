@@ -1,49 +1,40 @@
 ---
-name: my-agent-name
-description: "One sentence on what this agent does, with concrete capabilities. Use when an agentic workflow needs to <trigger scenario 1>, <trigger scenario 2>, or <trigger scenario 3> across quant research, validation, or operations."
+name: agent-template
+description: A canonical QuantSkills agent template for authoring portable, catalog-contract v2 agent projects across Cursor, Claude Code, Codex, Hermes, and OpenClaw. Use when creating or migrating a QuantSkills agent repository.
 quantSkills:
-  organization: https://github.com/quantskills
-  repository: quantskills/agent-my-agent-name
-  repository_url: https://github.com/quantskills/agent-my-agent-name
+  schema_version: 2.0.0
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: agent-template
+  repository_url: https://github.com/quantskills/agent-template
   project_type: agent
-  collection: <collection-name>
-  license: GPL-3.0
-  category: workflow-agent     # research-agent / monitor-agent / risk-agent / workflow-agent / review-agent / data-agent / automation-agent
-  tags: [tag-one, tag-two]     # lowercase hyphenated tags, 1-10 items
-  platforms: [claude-code, codex, openclaw]
-  language: zh-en
-  status: draft                # draft / active / stable / deprecated
-  validation_level: listed     # listed / runnable / verified
-  maintainer_type: community   # official / community
-  requires: []                 # dependent sibling skill-* or agent-* repository names
-  summary_zh: 一句话中文简介(8-120 字符)
-  summary_en: One-line English summary (8-200 chars)
+  license: GPL-3.0-only
+  maintainer: abgyjaguo
+  collection: infrastructure
+  catalog: {category: "10", subcategory: 10.agent-template}
+  workflow: {primary_stage: orchestration, workflow_stages: [orchestration]}
+  tags: [template, agent-authoring]
+  requires: []
+  summary_zh: 用于创建可移植 QuantSkills 智能体项目的规范模板。
+  summary_en: Canonical template for portable QuantSkills agent projects.
+  status: active
+  validation_level: runnable
+  maintainer_type: community
+  platforms: [cursor, claude-code, codex, hermes, openclaw]
+  interface: {mode: not-applicable, reason: orchestration-only}
 ---
 
-# My Agent Name
+# QuantSkills Agent Template
 
-Use this agent to <core workflow in one sentence>.
+Use this repository as the canonical starting point for a portable QuantSkills agent.
 
-## Operating Boundary
+## Authoring boundary
 
-- Read public or user-provided sources only.
-- Do not modify external repositories unless a human explicitly runs a separate execution workflow.
-- Produce reviewable artifacts and cite the evidence used.
-
-## Core Workflow
-
-1. Inspect inputs and source boundaries.
-2. Run the deterministic or agentic checks.
-3. Produce a concise report and handoff list.
-
-## Output Contract
-
-Produce:
-
-- `<output_file_1>`
-- a concise report
-- a list of human review items
+- Keep secrets and private datasets out of the repository.
+- Cite upstream sources and preserve required licenses when adapting material.
+- For quantitative projects, disclose data sources, assumptions, parameters, limitations, risk boundaries, and research-only status. Never promise returns or present output as investment advice.
+- The root declaration describes this `agent-template` repository. A copy-ready orchestration-agent declaration is in `references/declaration-example.yml`.
 
 ## References
 
-Use `references/source_boundary.md`.
+Use `references/source_boundary.md` for source boundaries.

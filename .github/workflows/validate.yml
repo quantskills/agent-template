@@ -1,0 +1,20 @@
+name: Validate template contract
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: quantskills/registry
+          path: .contract/registry
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Registry validation dependencies
+        run: python -m pip install -r .contract/registry/requirements-dev.txt
+      - name: Enforce catalog contract
+        run: python .contract/registry/scripts/validate_skill.py . --contract-mode enforce
