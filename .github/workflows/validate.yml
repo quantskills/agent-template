@@ -17,31 +17,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Registry validation dependencies
-        run: python -m pip install -r contract-registry/requirements-dev.txt
+        run: |
+          if [ -f contract-registry/requirements-dev.txt ]; then
+            python -m pip install -r contract-registry/requirements-dev.txt
+          else
+            python -m pip install PyYAML
+          fi
       - name: Validate catalog contract
         run: |
           validator=contract-registry/scripts/validate_skill.py
           if python "$validator" --help | grep -q -- "--contract-mode"; then
             python "$validator" agent-template --contract-mode enforce
           else
-            legacy_report=$(mktemp)
-            set +e
-            python "$validator" agent-template --json > "$legacy_report"
-            status=$?
-            set -e
-            if [ "$status" -ne 1 ]; then
-              cat "$legacy_report"
-              exit "$status"
-            fi
-            python - "$legacy_report" <<'PY'
-            import json
-            import sys
-
-            items = json.load(open(sys.argv[1], encoding="utf-8"))["items"]
-            allowed = (len(items) == 2 and all(item["level"] == "warn" and item["check"] == "frontmatter" for item in items)
-                       and any("category" in item["detail"] for item in items)
-                       and any("hermes" in item["detail"] for item in items))
-            if not allowed:
-                raise SystemExit("legacy Registry produced unexpected validation warnings")
-            PY
+            python agent-template/scripts/validate-registry-compat.py "$validator" agent-template
           fi
