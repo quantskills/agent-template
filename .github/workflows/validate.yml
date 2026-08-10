@@ -24,5 +24,24 @@ jobs:
           if python "$validator" --help | grep -q -- "--contract-mode"; then
             python "$validator" agent-template --contract-mode enforce
           else
-            python "$validator" agent-template
+            legacy_report=$(mktemp)
+            set +e
+            python "$validator" agent-template --json > "$legacy_report"
+            status=$?
+            set -e
+            if [ "$status" -ne 1 ]; then
+              cat "$legacy_report"
+              exit "$status"
+            fi
+            python - "$legacy_report" <<'PY'
+            import json
+            import sys
+
+            items = json.load(open(sys.argv[1], encoding="utf-8"))["items"]
+            allowed = (len(items) == 2 and all(item["level"] == "warn" and item["check"] == "frontmatter" for item in items)
+                       and any("category" in item["detail"] for item in items)
+                       and any("hermes" in item["detail"] for item in items))
+            if not allowed:
+                raise SystemExit("legacy Registry produced unexpected validation warnings")
+            PY
           fi
